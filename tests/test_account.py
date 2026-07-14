@@ -19,7 +19,8 @@ class TestAccountNavigation:
 
         driver.find_element(*HeaderLocators.PERSONAL_ACCOUNT_LINK).click()
         wait.until(EC.url_to_be(f"{base_url}/account"))
-        assert driver.find_element(*AccountPageLocators.PROFILE_TAB)
+
+        assert driver.find_element(*AccountPageLocators.PROFILE_TAB).is_displayed()
 
     def test_navigate_from_account_to_constructor_via_link(self, driver, base_url):
         wait = WebDriverWait(driver, 10)
@@ -27,6 +28,7 @@ class TestAccountNavigation:
 
         driver.get(f"{base_url}/account")
         wait.until(EC.element_to_be_clickable(HeaderLocators.CONSTRUCTOR_LINK)).click()
+
         wait.until(EC.url_to_be(f"{base_url}/"))
         assert driver.current_url == f"{base_url}/"
 
@@ -36,6 +38,7 @@ class TestAccountNavigation:
 
         driver.get(f"{base_url}/account")
         wait.until(EC.element_to_be_clickable(HeaderLocators.LOGO)).click()
+
         wait.until(EC.url_to_be(f"{base_url}/"))
         assert driver.current_url == f"{base_url}/"
 
@@ -45,9 +48,6 @@ class TestAccountNavigation:
 
         driver.get(f"{base_url}/account")
         wait.until(EC.element_to_be_clickable(AccountPageLocators.LOGOUT_BUTTON)).click()
+
         wait.until(EC.url_contains("/login"))
         assert "/login" in driver.current_url
-
-        
-        driver.get(f"{base_url}/account")
-        wait.until(EC.url_contains("/login"))

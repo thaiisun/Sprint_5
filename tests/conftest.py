@@ -11,7 +11,9 @@ def driver():
     service = Service(ChromeDriverManager().install())
     drv = webdriver.Chrome(service=service)
     drv.maximize_window()
+
     yield drv
+
     drv.quit()
 
 
